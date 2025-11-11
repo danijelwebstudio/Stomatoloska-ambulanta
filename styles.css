@@ -1,0 +1,795 @@
+
+:root {
+  --bg: #041023;
+  --card: #081428;
+  --muted: #9aa4b2;
+  --accent: #7c3aed;
+  --accent-2: #00d4ff;
+  --glass: rgba(255, 255, 255, 0.03);
+  --radius: 14px;
+  --max-w: 1100px;
+  --txt: #e6eef8;
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+  --ease: cubic-bezier(.22, .9, .15, 1);
+}
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========== Base =========== */
+* {
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: linear-gradient(180deg, var(--bg), #06172a 70%);
+  color: var(--txt);
+  -webkit-font-smoothing: antialiased
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto
+}
+
+.container {
+  width: 94%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 8px
+}
+
+/* Utility */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+  margin: -1px
+}
+
+/* =========== Header =========== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  padding: 10px 0;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  transition: background .28s, box-shadow .28s;
+}
+
+.site-header.scrolled {
+  background: linear-gradient(180deg, rgba(8, 20, 34, 0.9), rgba(8, 20, 34, 0.7));
+  box-shadow: 0 6px 30px rgba(2, 6, 23, 0.5);
+}
+
+/* layout u headeru */
+.site-header .container {
+  display: flex;
+  justify-content: space-between;
+  /* logo levo, meni centar, dugme desno */
+  align-items: center;
+  gap: 24px;
+}
+
+/* Fix za preklapanje navigacije i logotipa */
+@media (min-width: 901px) {
+  .main-nav ul {
+    flex-wrap: nowrap;
+  }
+
+  .main-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .brand {
+    flex-shrink: 0;
+  }
+}
+
+
+
+/* logo */
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--txt);
+}
+
+.brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* navigacija */
+.main-nav {
+  display: flex;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  position: relative;
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--txt);
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  border: none;
+  outline: none;
+  transition: color 0.3s ease;
+}
+
+/* Efekat podvlačenja */
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Kad pređeš mišem – povuče se linija */
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+/* Kada klikneš – ne menja se boja i nema box */
+.main-nav a:focus,
+.main-nav a:active {
+  color: var(--txt);
+  outline: none;
+  box-shadow: none;
+}
+
+.cta {
+  justify-self: end;
+  /* dugme desno (ako ga imaš) */
+}
+
+
+/* CTA and nav-toggle */
+.cta {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+  transition: all .3s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .6s var(--ease);
+}
+
+.cta:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(124, 58, 237, 0.35);
+}
+
+.btn.ghost {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: transparent;
+  color: var(--muted)
+}
+
+/* Mobile nav */
+.nav-toggle {
+  display: inline-flex;
+  margin-left: 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: transparent
+}
+
+.burger {
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: var(--txt);
+  position: relative;
+  border-radius: 2px;
+  transition: transform .28s
+}
+
+.burger::before,
+.burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--txt);
+  border-radius: 2px;
+  transition: transform .28s, opacity .2s
+}
+
+.burger::before {
+  top: -6px
+}
+
+.burger::after {
+  top: 6px
+}
+
+/* mobile slideout */
+#mobileNav {
+  display: none;
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  background: #0b0b0b;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+#mobileNav[aria-hidden="false"] {
+  display: block;
+}
+
+#mobileNav ul {
+  list-style: none;
+  padding: 0;
+}
+
+#mobileNav a {
+  display: block;
+  padding: 10px 0;
+  color: white;
+  text-decoration: none;
+}
+
+.burger {
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: white;
+}
+
+
+/* =========== Hero =========== */
+.hero {
+  padding: 48px 0 28px
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center
+}
+
+.hero-content .eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  margin-bottom: 8px
+}
+
+.title {
+  font-size: 1.9rem;
+  line-height: 1.03;
+  margin: 6px 0 12px
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 0 0 16px
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center
+}
+
+/* visual card */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.7;
+  filter: blur(18px);
+  transform: scale(1.02);
+  pointer-events: none
+}
+
+.visual-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: var(--shadow);
+  overflow: hidden
+}
+
+.visual-card img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+  transform: translateZ(0)
+}
+
+/* floating and pulse */
+@keyframes floaty {
+  0% {
+    transform: translateY(0)
+  }
+
+  50% {
+    transform: translateY(-8px)
+  }
+
+  100% {
+    transform: translateY(0)
+  }
+}
+
+.visual-card img {
+  animation: floaty 6s var(--ease) infinite
+}
+
+/* =========== Services =========== */
+.section {
+  padding: 36px 0
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 1.3rem
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px
+}
+
+.card {
+  background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.02));
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+  transition: transform .36s var(--ease), box-shadow .36s
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(2, 6, 23, 0.6)
+}
+
+.service .icon {
+  font-size: 1.6rem;
+  margin-bottom: 8px
+}
+
+/* =========== Masonry =========== */
+.masonry {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px
+}
+
+.m-item {
+  border-radius: 12px;
+  padding: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent)
+}
+
+/* =========== Process/Team =========== */
+.process-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.process-step {
+  background: linear-gradient(180deg, var(--card), transparent);
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--card), transparent);
+  text-align: center;
+}
+
+.team-card img.avatar {
+  width: 180px;
+  /* malo veće da izgleda kvalitetnije */
+  height: 180px;
+  object-fit: cover;
+  /* popuni krug, bez praznog prostora */
+  object-position: top;
+  /* fokusira gornji deo slike (lice) */
+  border-radius: 5%;
+  /* ostaje krug */
+  margin-bottom: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  /* blaga senka */
+}
+
+
+.team-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 1.05rem;
+}
+
+.team-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* =========== Testimonials (single center) =========== */
+.testimonial-box {
+  max-width: 700px;
+  margin: 30px auto 0;
+  background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.02));
+  padding: 28px 24px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-box blockquote {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--txt);
+  margin: 16px 0 10px;
+  font-style: italic;
+}
+
+.testimonial-box .name {
+  color: var(--accent-2);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.stars {
+  color: gold;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.slides {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+}
+
+.slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #e6eef8;
+  min-height: 120px;
+  /* stabilna visina */
+}
+
+.slide.active {
+  opacity: 1;
+  transform: none;
+  position: relative;
+  /* samo aktivni ostaje u toku dokumenta */
+}
+
+.slides .slide:first-child {
+  opacity: 1;
+  transform: none;
+  position: relative;
+}
+
+/* Contact form submit button */
+.btn-submit {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+  transition: all .3s var(--ease);
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.45);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========== Contact =========== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px
+}
+
+.contact-card {
+  padding: 12px;
+  border-radius: 12px
+}
+
+.grid-form {
+  display: grid;
+  gap: 8px
+}
+
+.contact-card input,
+.contact-card textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: transparent;
+  color: var(--txt)
+}
+
+/* map */
+.map-card iframe {
+  width: 100%;
+  height: 220px;
+  border: 0;
+  border-radius: 10px
+}
+
+/* =========== Footer =========== */
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.02);
+  padding: 18px 0;
+  margin-top: 36px;
+  color: var(--muted)
+}
+
+/* =========== Reveal animations =========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(.995);
+  transition: opacity .72s var(--ease), transform .72s var(--ease);
+  will-change: transform, opacity
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none
+}
+
+/* modifier for directional reveal */
+.reveal-left {
+  transform: translateX(-18px) scale(.995)
+}
+
+.reveal-right {
+  transform: translateX(18px) scale(.995)
+}
+
+/* stagger helper (JS will set --delay inline) */
+.reveal {
+  transition-delay: var(--delay, 0ms)
+}
+
+.web {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  z-index: 9999;
+}
+
+.web a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.5);
+  /* poluprovidna pozadina da paše na sve dizajne */
+  color: white;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.web a:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.web .social-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+
+/* =========== Responsive layout =========== */
+@media (min-width:900px) {
+  .hero-grid {
+    grid-template-columns: 1fr 420px;
+    gap: 28px;
+    padding-top: 24px
+  }
+
+  .title {
+    font-size: 2.6rem
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr)
+  }
+
+  .masonry {
+    grid-template-columns: repeat(3, 1fr)
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(3, 1fr)
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 420px
+  }
+}
+
+
+
+/* === RESPONSIVE NAVBAR === */
+
+/* Desktop verzija – prikazuje glavni meni, skriva hamburger */
+@media (min-width: 901px) {
+  #mobileNav {
+    display: none !important;
+  }
+
+  #navToggle {
+    display: none !important;
+  }
+
+  /* Dodaj desktop navigaciju ako već ne postoji */
+  .main-nav {
+    display: flex;
+    gap: 24px;
+  }
+}
+
+/* Mobilna verzija – skriva desktop meni, prikazuje hamburger */
+@media (max-width: 900px) {
+  .main-nav {
+    display: none !important;
+  }
+
+  #navToggle {
+    display: inline-flex !important;
+  }
+}
+
+.burger.open::before {
+  transform: rotate(45deg) translate(4px, 4px);
+}
+
+.burger.open::after {
+  transform: rotate(-45deg) translate(4px, -4px);
+}
+
+.burger.open {
+  background: transparent;
+}

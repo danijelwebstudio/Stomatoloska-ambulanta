@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="sr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moderni Osmeh — Stomatološka ambulanta</title>
+  <meta name="description"
+    content="Moderni Osmeh — stručna i prijatna stomatološka nega. Estetika, protetika i porodična stomatologija u prijatnoj atmosferi." />
+  <link rel="canonical" href="https://example.com/" />
+  <link rel="icon" href="assets/Logo ambulante.png" type="assets/png">
+
+  <!-- Social previews -->
+  <meta property="og:title" content="Dušanka Dukić Stomatološka ambulanta" />
+  <meta property="og:description" content="Stručna i prijatna stomatološka nega. Zakažite pregled danas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- JSON-LD structured data (LocalBusiness) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dentist",
+      "name": "Moderni Osmeh",
+      "url": "https://example.com/",
+      "telephone": "+381641234567",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ulica Zdravlja 10",
+        "addressLocality": "Beograd",
+        "postalCode": "11000",
+        "addressCountry": "RS"
+      },
+      "image": "https://example.com/assets/og-preview.jpg",
+      "description": "Stomatološka ordinacija specijalizovana za estetsku stomatologiju i porodičnu negu."
+    }
+  </script>
+
+  <!-- Critical CSS: minimal styles to render first paint quickly (mobile-first) -->
+  <style>
+    :root {
+      --bg: #071226;
+      --card: #071730;
+      --muted: #9aa4b2;
+      --accent: #7c3aed;
+      --accent-2: #00d4ff;
+      --glass: rgba(255, 255, 255, 0.03);
+      --radius: 14px;
+      --max-width: 1100px;
+      --ff-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: var(--ff-sans);
+      background: linear-gradient(180deg, #04111a 0%, #071026 60%);
+      color: #e6eef8;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px
+    }
+
+    a {
+      color: inherit
+    }
+
+    .container {
+      width: 94%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 8px
+    }
+
+    /* simple header base */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      padding: 10px 0;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(10, 14, 20, 0.24), rgba(10, 14, 20, 0.12));
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.04)
+    }
+
+    /* accessible focus */
+    :focus {
+      outline: 3px solid rgba(124, 58, 237, 0.22);
+      outline-offset: 3px
+    }
+
+    /* make sure page is immediately usable */
+    .visually-hidden {
+      position: absolute !important;
+      height: 1px;
+      width: 1px;
+      overflow: hidden;
+      clip: rect(1px, 1px, 1px, 1px);
+      white-space: nowrap;
+      border: 0;
+      padding: 0;
+      margin: -1px
+    }
+  </style>
+
+  <!-- Full CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+<header class="site-header" role="banner" aria-label="Glavna navigacija">
+  <div class="container">
+    
+    <!-- Logo i ime -->
+    <a class="brand" href="#home">
+      <img src="assets/Logo ambulante.png" alt="Logo — Moderni Osmeh" width="44" height="44" />
+      <div style="line-height:1">
+        <strong>Dušanka Dukić</strong>
+        <small style="color:var(--muted);font-size:0.78rem;">Stomatološka ambulanta</small>
+      </div>
+    </a>
+
+    <!-- Glavni meni -->
+    <nav class="main-nav" aria-label="Glavna navigacija">
+      <ul>
+        <li><a href="#services">Usluge</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#team">Tim</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <!-- Dugme za mobilni hamburger -->
+    <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-label="Otvori meni">
+      <span class="burger"></span>
+    </button>
+  </div>
+
+  <!-- Mobilni meni -->
+  <nav id="mobileNav" aria-hidden="true">
+    <ul>
+      <li><a href="#services" class="close-mobile">Usluge</a></li>
+      <li><a href="#portfolio" class="close-mobile">Portfolio</a></li>
+      <li><a href="#team" class="close-mobile">Tim</a></li>
+      <li><a href="#contact" class="close-mobile">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+  </header>
+
+
+  <main id="main" role="main">
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow reveal" data-reveal>Stomatologija • Estetika • Porodična nega</p>
+          <h1 class="title reveal" data-reveal data-delay="80">Vratite osmeh — sa stilom i poverenjem.</h1>
+          <p class="lead reveal" data-reveal data-delay="160">Moderna stomatologija koja stavlja pacijenta na prvo
+            mesto. Bezbolni zahvati, transparentan plan lečenja i toplina u svakom koraku.</p>
+          <div class="hero-actions reveal" data-reveal data-delay="240">
+            <a class="cta" href="#contact">Zakažite pregled</a>
+            <a class="btn ghost" href="#portfolio">Pogledajte radove</a>
+          </div>
+
+          <ul class="features reveal" data-reveal data-delay="320" aria-hidden="true">
+            <li>Kompletna digitalna dijagnostika</li>
+            <li>3D planovi i protetika</li>
+            <li>Prijateljski pristup deci</li>
+          </ul>
+        </div>
+
+        <aside class="hero-visual reveal parallax" data-reveal data-parallax="0.18" aria-hidden="true">
+          <!-- Decorative SVG + image stack to create visual depth -->
+          <svg class="hero-bg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#7c3aed" stop-opacity="0.16" />
+                <stop offset="1" stop-color="#00d4ff" stop-opacity="0.06" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="100%" height="100%" fill="url(#g1)"></rect>
+            <g transform="translate(60,40)">
+              <circle cx="120" cy="80" r="90" fill="#ffffff10"></circle>
+              <circle cx="280" cy="180" r="120" fill="#ffffff06"></circle>
+            </g>
+          </svg>
+
+          <div class="visual-card">
+            <img src="assets/dokotr with patient.jpg" alt="Doktorica sa pacijentom — placeholder"
+              class="lazy parallax-img" />
+            <div class="visual-meta">
+              <h3>Estetski makeover</h3>
+              <p>Personalizovani plan uz digitalno vođenje — realni rezultati.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section container">
+      <header class="section-head reveal" data-reveal>
+        <h2>Naše usluge</h2>
+        <p class="lead">Sve od preventivnih pregleda do kompleksnih estetskih rehabilitacija.</p>
+      </header>
+
+      <div class="grid services-grid">
+        <article class="card service reveal" data-reveal data-delay="60">
+          <div class="icon" aria-hidden="true">🦷</div>
+          <h3>Estetska stomatologija</h3>
+          <p>Ljuspice, izbjeljivanje i precizna estetika — prirodan i dugotrajan rezultat.</p>
+        </article>
+
+        <article class="card service reveal" data-reveal data-delay="140">
+          <div class="icon" aria-hidden="true">🔩</div>
+          <h3>Implantologija & protetika</h3>
+          <p>Digitalno planiranje i visokokvalitetni materijali za povratak funkcije.</p>
+        </article>
+
+        <article class="card service reveal" data-reveal data-delay="220">
+          <div class="icon" aria-hidden="true">👶</div>
+          <h3>Porodična i dečija stomatologija</h3>
+          <p>Prijatna atmosfera, edukacija i preventivni programi za decu.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO masonry -->
+    <section id="portfolio" class="section container">
+      <header class="section-head reveal" data-reveal>
+        <h2>Portfolio — pre i posle</h2>
+        <p class="lead">Izabrani slučajevi sa fokusom na estetiku i funkciju.</p>
+      </header>
+
+      <div class="masonry reveal" data-reveal>
+        <figure class="m-item" tabindex="0">
+          <img src="assets/bf.jpg" alt="Pre i posle 1" class="lazy zoomable" />
+          <figcaption>Keramičke ljuspice — pre / posle</figcaption>
+        </figure>
+        <figure class="m-item" tabindex="0">
+          <img src="assets/360_F_114090596_qXdKSLptyXVKdnVD3GH1vPOzogfw9SHq.png" alt="Pre i posle 2"
+            class="lazy zoomable" />
+          <figcaption>Kompozitne restauracije</figcaption>
+        </figure>
+        <figure class="m-item" tabindex="0">
+          <img src="assets/Before-and-After-02-300x200.png" alt="Pre i posle 3" class="lazy zoomable" />
+          <figcaption>Implantološki slučaj</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROCESS / WHY US -->
+    <section class="section container">
+      <header class="section-head reveal" data-reveal>
+        <h2>Zašto odabrati nas</h2>
+        <p class="lead">Stručnost, transparentnost i brižnost — svaki korak je osmišljen za vaše najbolje interese.</p>
+      </header>
+
+      <div class="process-grid">
+        <div class="process-step reveal" data-reveal data-delay="80">
+          <strong>1. Konsultacija</strong>
+          <p>Detaljan razgovor i digitalna analiza.</p>
+        </div>
+        <div class="process-step reveal" data-reveal data-delay="160">
+          <strong>2. Plan lečenja</strong>
+          <p>3D plan, transparentnost troškova i vremena.</p>
+        </div>
+        <div class="process-step reveal" data-reveal data-delay="240">
+          <strong>3. Izvedba</strong>
+          <p>Bezbolni postupci i posvećena nega tokom terapije.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section container">
+      <header class="section-head reveal" data-reveal>
+        <h2>Naš tim</h2>
+      </header>
+
+      <div class="team-grid">
+        <article class="team-card reveal" data-reveal data-delay="80">
+          <img src="assets/woman-doctor-wearing-lab-robe-with-stethoscope-isolated.jpg" alt="Dr Dušanka"
+            class="lazy avatar" />
+          <h3>Dr Dušanka Dukić</h3>
+          <p class="muted">Specijalista protetike</p>
+        </article>
+
+        <article class="team-card reveal" data-reveal data-delay="160">
+          <img src="assets/doktor 1.jpg" alt="Dr Dragana" class="lazy avatar" />
+          <h3>Dr Dragana Čulić</h3>
+          <p class="muted">Estetska stomatologija</p>
+        </article>
+      </div>
+    </section>
+
+
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section container">
+      <header class="section-head reveal" data-reveal>
+        <h2>Utisci pacijenata</h2>
+        <p class="lead">Iskrena iskustva naših zadovoljnih klijenata.</p>
+      </header>
+
+      <div class="testimonial-box reveal" data-reveal>
+        <div class="stars">★★★★★</div>
+        <blockquote id="testimonial-quote">"Fenomenalan tim! Bezbolno, brzo i sa osmehom."</blockquote>
+        <p id="testimonial-name" class="name">— Marija S.</p>
+      </div>
+    </section>
+
+
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container">
+      <header class="section-head reveal" data-reveal>
+        <h2>Kontakt & lokacija</h2>
+      </header>
+
+      <div class="contact-grid reveal" data-reveal>
+        <form id="contactForm" class="card contact-card" novalidate aria-label="Kontakt forma">
+          <div class="grid-form">
+            <label for="name">Ime i prezime</label>
+            <input id="name" name="name" type="text" required placeholder="Vaše ime i prezime" />
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="ime@primer.rs" />
+
+            <label for="phone">Telefon</label>
+            <input id="phone" name="phone" type="tel" placeholder="+381 64 123 4567" />
+
+            <label for="message">Poruka</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Kako možemo da pomognemo?"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit">Pošalji</button>
+            <div class="form-status" aria-live="polite"></div>
+          </div>
+        </form>
+
+        <aside class="map-card card" aria-label="Lokacija ordinacije">
+          <iframe title="Lokacija"
+            src="https://maps.google.com/maps?q=Beograd%20Ulica%20Zdravlja%2010&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"></iframe>
+          <div class="address">
+            <strong>Ulica Zdravlja 10</strong>
+            <p>Beograd, Srbija</p>
+            <p>Telefon: +381 64 123 4567</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container"
+      style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <small>© 2025 Stomatološka ambulanta Dušanka Dukić — Sva prava zadržana.</small>
+      <nav aria-label="Footer links">
+        <span style="opacity:.8;font-size:.9rem;">Web by Danijel <a href="https://example.com" target="_blank"
+            style="color:var(--accent-2);text-decoration:none;font-weight:600;"></a></span>
+      </nav>
+    </div>
+  </footer>
+
+
+  <!-- Scripts -->
+  <script src="scripts.js" defer></script>
+  <div class="web">
+    <a href="https://www.instagram.com/danijelwebstudio/" target="_blank">
+      <img src="assets/social.png" alt="Instagram" class="social-icon">
+      <span>Web by Danijel</span>
+    </a>
+  </div>
+</body>
+
+</html>
